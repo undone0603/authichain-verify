@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  js:
+    name: JS (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["18", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Conformance suite (strict), library and CLI
+        run: |
+          node conformance/run.mjs --strict -- node verifier.mjs
+          node conformance/run.mjs --strict -- node bin/authichain-verify.mjs
+      - name: Unit tests
+        if: matrix.node == '22'
+        run: npm ci && npm test
+
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: pip install ./python
+      - name: Unit tests
+        run: cd python && python -m unittest discover -s tests -v
+      - name: Conformance suite (strict) against the installed CLI
+        run: node conformance/run.mjs --strict -- authichain-verify
