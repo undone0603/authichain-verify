@@ -5,6 +5,7 @@ This directory contains the open-source reference implementation of the AuthiCha
 - Spec: [`SPEC.md`](SPEC.md)
 - Offline verifier: `node verifier.mjs record.json`
 - npm package: [`authichain-verify`](https://www.npmjs.com/package/authichain-verify) — see [Install](#install)
+- Free EU Battery Passport gap map: [authichain.com/battery-passport](https://authichain.com/battery-passport) — unofficial in-browser self-check of public-tier data gaps from figures you type (nothing is sent or stored). Not a battery passport, not a registry filing, and not legal advice.
 
 ## Quickstart: verify offline
 
